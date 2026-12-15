@@ -92,7 +92,7 @@ $freqLabels = ['weekly' => 'Weekly', 'biweekly' => 'Every 2 weeks', 'monthly' =>
 <?php require DIR_WS_INCLUDES . 'header.php'; ?>
 <div class="jns-rb-wrap">
 <h1>Recurring Bills</h1>
-<p>Set up Spectrum, electric, rent, subscriptions and other repeating bills once.
+<p>Set up utilities, rent, subscriptions and other repeating bills once.
 Zen Books creates the open bill ahead of its due date, so it shows on the
 Dashboard, Bills and Pay Bills tabs like any other bill.
 <strong>This never moves money and never records a payment</strong> &mdash; when autopay
@@ -113,13 +113,13 @@ actually comes out of the bank, record it paid on Pay Bills (ACH or Card) with m
 <input type="hidden" name="template_id" value="<?php echo (int)$f['template_id']; ?>">
 <div class="jns-rb-grid">
 <div><label>Name</label><input type="text" name="name" required maxlength="150" size="28"
-  value="<?php echo jns_rb_e($f['name']); ?>" placeholder="Spectrum internet"></div>
+  value="<?php echo jns_rb_e($f['name']); ?>" placeholder="Internet service"></div>
 <div><label>Vendor</label><select name="vendor_id">
   <option value="0">&mdash; pick vendor &mdash;</option>
   <?php foreach ($vendors as $v) { ?>
   <option value="<?php echo (int)$v['vendor_id']; ?>"<?php echo (int)$f['vendor_id'] === (int)$v['vendor_id'] ? ' selected' : ''; ?>><?php echo jns_rb_e($v['name']); ?></option>
   <?php } ?></select></div>
-<div><label>Or new vendor name</label><input type="text" name="new_vendor_name" maxlength="150" size="22" placeholder="Spectrum"></div>
+<div><label>Or new vendor name</label><input type="text" name="new_vendor_name" maxlength="150" size="22" placeholder="Vendor name"></div>
 <div><label>Category</label><input type="text" name="category" list="jns-rb-cats" maxlength="100" size="18"
   value="<?php echo jns_rb_e($f['category']); ?>" placeholder="Utilities">
 <datalist id="jns-rb-cats"><?php foreach ($categories as $c) { ?><option value="<?php echo jns_rb_e($c); ?>"><?php } ?></datalist></div>
@@ -168,7 +168,7 @@ actually comes out of the bank, record it paid on Pay Bills (ACH or Card) with m
 </form></div>
 
 <div class="jns-rb-card"><h2>Recurring templates</h2>
-<?php if (!$templates) { ?><p>None yet. Add Spectrum, electric, rent or a subscription above &mdash;
+<?php if (!$templates) { ?><p>None yet. Add a utility, rent or a subscription above &mdash;
 use the actual amount and due date from the bill, never a guess.</p><?php } else { ?>
 <table><tr><th>Name</th><th>Vendor</th><th>Amount</th><th>Frequency</th><th>Next due</th>
 <th>Creates</th><th>Autopay</th><th>Last generated</th><th>Status</th><th></th></tr>
